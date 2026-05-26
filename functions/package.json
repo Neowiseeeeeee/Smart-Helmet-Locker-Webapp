@@ -1,0 +1,36 @@
+{
+  "name": "helmerry-functions",
+  "private": true,
+  "type": "module",
+  "main": "lib/index.js",
+  "engines": {
+    "node": "20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "npm run serve",
+    "dev:local": "tsx src/local.ts",
+    "edge:dev": "tsx src/edge.ts",
+    "edge:start": "node lib/edge.js",
+    "serve": "npm run build && npx firebase emulators:start --config ../firebase.json --only auth,firestore,functions --project helmerry-e57b1",
+    "seed:emulator": "tsx src/seed.ts",
+    "test:lifecycle": "npm run build && node lib/lib/session-lifecycle.test.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "firebase-admin": "^12.7.0",
+    "firebase-functions": "^6.0.1",
+    "mqtt": "^5.15.1",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/bcryptjs": "^2.4.6",
+    "@types/cors": "^2.8.17",
+    "@types/express": "^5.0.0",
+    "@types/node": "^22.10.2",
+    "tsx": "^4.20.5",
+    "typescript": "^5.6.3"
+  }
+}

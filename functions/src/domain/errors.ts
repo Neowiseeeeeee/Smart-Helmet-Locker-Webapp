@@ -1,0 +1,42 @@
+const CLIENT_ERROR_STATUS = new Map<string, number>([
+  ["Alert message is required", 400],
+  ["Invalid username or password", 401],
+  ["Admin profile not found", 404],
+  ["Current password is incorrect", 400],
+  ["Locker is disabled", 409],
+  ["Locker is already occupied", 409],
+  ["Another checkout is currently waiting for payment", 409],
+  ["No pending payment session found", 404],
+  ["No pending payment session found. Trigger checkout or retrieval payment first.", 409],
+  ["No active session found for the selected locker", 404],
+  ["Session has no timing anchors to shift", 409],
+  ["Session not found", 404],
+  ["Session is no longer waiting for payment", 409],
+  ["Payment is incomplete", 400],
+  ["No active session found", 404],
+  ["Start action is only available for cleaning slots", 400],
+  ["Service is not ready to start", 409],
+  ["Additional payment is required before retrieval", 409],
+  ["Session is waiting for checkout confirmation", 409],
+  ["Too many failed unlock attempts. Please wait and try again.", 429],
+  ["Unable to verify locker credentials", 401],
+  ["Cloud sync endpoint is not configured", 503],
+  ["Invalid sync secret", 401],
+  ["Alert not found", 404],
+  ["No active session to extend", 404],
+  ["Locker not found", 404],
+  ["Unable to deliver device command right now", 503],
+  ["Phone number is required", 400],
+  ["Locker context is required", 400],
+  ["Phone number does not match the active locker session", 400],
+  ["No OTP request found. Please request a new code.", 404],
+  ["OTP code has already been used. Request a new code.", 409],
+  ["OTP code has expired. Request a new code.", 409],
+  ["OTP attempt limit reached. Request a new code.", 429],
+  ["Invalid OTP code", 400],
+  ["OTP code is no longer valid for this locker", 409]
+]);
+
+export function getClientErrorStatus(error: Error) {
+  return CLIENT_ERROR_STATUS.get(error.message) || null;
+}

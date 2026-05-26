@@ -1,0 +1,43 @@
+import express from "express";
+import { asyncRoute } from "../../app/middlewares/asyncRoute.js";
+import { requireAdmin } from "../../app/middlewares/requireAdmin.js";
+import * as adminController from "./admin.controller.js";
+
+export function createAdminRoutes() {
+  const router = express.Router();
+  router.post("/admin/login", asyncRoute(adminController.login));
+  router.get("/admin/session", requireAdmin, asyncRoute(adminController.getSession));
+  router.post("/admin/logout", requireAdmin, asyncRoute(adminController.logout));
+  router.get("/admin/dashboard", requireAdmin, asyncRoute(adminController.getDashboard));
+  router.get("/admin/analytics", requireAdmin, asyncRoute(adminController.getAnalytics));
+  router.get("/admin/operations", requireAdmin, asyncRoute(adminController.getOperations));
+  router.get("/admin/maintenance", requireAdmin, asyncRoute(adminController.getMaintenance));
+  router.get("/admin/contacts", requireAdmin, asyncRoute(adminController.getContacts));
+  router.get("/admin/reports", requireAdmin, asyncRoute(adminController.getReports));
+  router.get("/admin/users", requireAdmin, asyncRoute(adminController.getUsers));
+  router.get("/admin/logs/transactions", requireAdmin, asyncRoute(adminController.getTransactionLogs));
+  router.get("/admin/logs/transactions/export", requireAdmin, asyncRoute(adminController.getTransactionLogsExport));
+  router.post("/admin/logs/transactions/reset", requireAdmin, asyncRoute(adminController.resetTransactionLogs));
+  router.get("/admin/account", requireAdmin, asyncRoute(adminController.getAccount));
+  router.post("/admin/account/log", requireAdmin, asyncRoute(adminController.logAccountAction));
+  router.post("/admin/account/password", requireAdmin, asyncRoute(adminController.updatePassword));
+  router.post("/admin/account/profile", requireAdmin, asyncRoute(adminController.updateAccountProfile));
+  router.post("/admin/lockers/:service/:locker/enable", requireAdmin, asyncRoute(adminController.setLockerEnabled));
+  router.post("/admin/lockers/:service/:locker/open", requireAdmin, asyncRoute(adminController.openLocker));
+  router.post("/admin/lockers/:service/:locker/end", requireAdmin, asyncRoute(adminController.endLockerSession));
+  router.post("/admin/lockers/:service/:locker/extend", requireAdmin, asyncRoute(adminController.extendLocker));
+  router.post("/admin/durations/storing", requireAdmin, asyncRoute(adminController.updateStoringDuration));
+  router.post("/admin/overdue-charge-cap", requireAdmin, asyncRoute(adminController.updateOverdueChargeCap));
+  router.post("/admin/overdue-charge-per-cycle", requireAdmin, asyncRoute(adminController.updateOverdueChargePerCycle));
+  router.post("/admin/grace-period", requireAdmin, asyncRoute(adminController.updateRetrievalGracePeriod));
+  router.post("/admin/log-retention", requireAdmin, asyncRoute(adminController.updateTransactionLogRetention));
+  router.post("/admin/feedback-form", requireAdmin, asyncRoute(adminController.updateFeedbackFormSettings));
+  router.post("/admin/prices/:service", requireAdmin, asyncRoute(adminController.updatePrice));
+  router.post("/admin/helmet-types", requireAdmin, asyncRoute(adminController.createHelmetType));
+  router.post("/admin/helmet-types/:helmetType", requireAdmin, asyncRoute(adminController.updateHelmetType));
+  router.post("/admin/faults/:id/ack", requireAdmin, asyncRoute(adminController.acknowledgeFault));
+  router.post("/admin/alerts/:id/ack", requireAdmin, asyncRoute(adminController.acknowledgeAlert));
+  router.post("/admin/emergency/open-all", requireAdmin, asyncRoute(adminController.openAllLockers));
+  router.post("/admin/maintenance/clear-acknowledged", requireAdmin, asyncRoute(adminController.clearAcknowledgedFaults));
+  return router;
+}
