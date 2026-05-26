@@ -1,0 +1,63 @@
+Next is operations in sidebar what should I include
+For maintenance what should be inside it?
+The Maintenance & Safety Alerts section of your Admin Panel is crucial for ensuring the long-term reliability and safety compliance of your prototype. Its primary functions are preventative alerts, failure logging, and diagnostic access.
+Here is the required content for this screen, focusing on data that allows the administrator to proactively manage the system and rapidly diagnose hardware faults.
+
+🚨 Maintenance & Safety Alerts Content
+1. Critical Fault Log (Hardware Failure History)
+This section provides a history of every time the hardware safety interlocks or key sensors triggered a system fault. This is the most important data for the Reliability objective.
+Safety Interlock Trip History:
+TCO (Thermal Fuse) Trip: Logs the date/time of any over-temperature event that physically broke the circuit (non-resettable, indicating a serious issue).
+Door Microswitch Violation: Logs instances where the door was opened during an active PTC or UV-C cycle (a safety breach).
+Component Failure Logs: Records faults when the ESP32 detects:
+SHT31 or DS18B20 sensor communication failure.
+Solenoid lock current spike or failure to engage.
+PSU under-voltage or Over-Current fault (if an INA219 sensor is included).
+ESP32 watchdog resets (indicating firmware instability).
+2. Status Monitoring and Diagnostics
+These functions provide real-time data to help the technician diagnose issues and verify the system is stable.
+Chamber Diagnostic Readings: Displays the raw, instantaneous sensor data for both chambers, which is needed for calibration and troubleshooting:
+Raw T/H Data: Current DS18B20 and SHT31 readings (T
+∘
+C and RH%) for comparison.
+MQ−135 Reading: Raw ADC voltage/resistance value (for verifying odor sensor function).
+Load Cell Status: Raw HX711 digital output (for verifying the helmet presence sensor is working correctly).
+Communication Status: Displays the status of external modules:
+GSM Connection Status (e.g., "Connected," "Searching," "Fault").
+Last successful communication timestamp with the central server/cloud.
+3. Preventative Maintenance and Consumables
+These functions provide warnings so the technician can service the machine before it fails or runs out of essential supplies.
+Consumable Alerts: Tracks usage cycles and provides warnings for:
+Fragrance Refill Warning: Based on the number of atomizer pulses used since the last refill.
+UV-C Module Lifetime: Tracks the ON hours of the UV-C LEDs, alerting the technician when they are nearing their end-of-life replacement schedule.
+Administrative Functions:
+Acknowledge Fault/Clear Log: Allows the technician to log that a repair was made and reset the critical fault flag.
+System Firmware Update: An interface for managing over-the-air (OTA) firmware updates for the ESP32.
+
+🔌 Next Major ECE Step: Circuit Safety
+With the Admin Panel framework complete, we must now address the crucial electrical design: safely controlling the high-power loads.
+Which circuit design challenge would you like to tackle first?
+MOSFET Selection and Gating: How to reliably switch the high-power 24 V load using the low-voltage 3.3 V logic.
+Mandatory Safety Interlocks: How to integrate the Thermal Fuses and Door Microswitch into the 24 V power path for a hardware-redundant shutdown.
+As for the Account which is last?
+The Account section of your Admin Panel is the simplest, as its purpose is strictly administrative and security-focused, managing access credentials rather than active system operation.
+Here is the required content for this final sidebar screen:
+
+👤 Account Content
+1. Administrative Security
+These functions are critical for maintaining the integrity and security of the Admin Panel itself.
+Admin PIN/Password Management:
+Function: Interface allowing the administrator to change the secure login PIN or password used to access the Admin App remotely.
+Rationale: Standard security practice.
+Access Log:
+Function: Displays a historical record of who logged into the Admin Panel and when (timestamp, GSM session details).
+Rationale: Provides an audit trail for security compliance and troubleshooting, ensuring only authorized personnel have accessed the configuration controls.
+Multi-Factor Authentication (Optional Feature):
+Function: Toggle to require a secondary verification code sent via SMS to the registered admin phone number upon login.
+Rationale: While optional for a prototype, this shows advanced security planning for real-world deployment.
+2. System and Contact Information
+These functions provide essential metadata about the software and the people responsible for the machine.
+Contact Information: Displays the contact details (name, phone number) of the primary System Owner or Maintenance Contact. This is important for field technicians or users who might discover a fault.
+Firmware Version: Displays the current version number of the ESP32 firmware (e.g., v1.1.2).
+Last Update Date: Shows the timestamp of the last successful Over-The-Air (OTA) firmware update.
+Hardware ID: Displays the unique identifier (MAC address or generated serial number) of the specific locker unit.

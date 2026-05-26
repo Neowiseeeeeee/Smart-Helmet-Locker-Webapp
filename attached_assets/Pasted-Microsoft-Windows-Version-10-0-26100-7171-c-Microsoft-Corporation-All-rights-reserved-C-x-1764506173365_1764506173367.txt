@@ -1,0 +1,86 @@
+Microsoft Windows [Version 10.0.26100.7171]
+(c) Microsoft Corporation. All rights reserved.
+
+C:\xampp\htdocs\Locker\SmartHelmetLocker-1zip>npm install
+npm warn deprecated @esbuild-kit/esm-loader@2.6.5: Merged into tsx: https://tsx.is
+npm warn deprecated @esbuild-kit/core-utils@3.3.2: Merged into tsx: https://tsx.is
+
+added 475 packages, and audited 476 packages in 1m
+
+63 packages are looking for funding
+  run `npm fund` for details
+
+9 vulnerabilities (3 low, 5 moderate, 1 high)
+
+To address issues that do not require attention, run:   
+  npm audit fix
+
+To address all issues (including breaking changes), run:
+  npm audit fix --force
+
+Run `npm audit` for details.
+
+C:\xampp\htdocs\Locker\SmartHelmetLocker-1zip>npm run de
+v
+
+> rest-express@1.0.0 dev
+> NODE_ENV=development tsx server/index.ts
+
+'NODE_ENV' is not recognized as an internal or external command,
+operable program or batch file.
+
+C:\xampp\htdocs\Locker\SmartHelmetLocker-1zip>npm run de
+v
+
+> rest-express@1.0.0 dev
+> NODE_ENV=development tsx server/index.ts
+
+'NODE_ENV' is not recognized as an internal or external command,
+operable program or batch file.
+
+C:\xampp\htdocs\Locker\SmartHelmetLocker-1zip>npm run de
+v
+
+> rest-express@1.0.0 dev
+> cross-env NODE_ENV=development tsx server/index.ts    
+
+'cross-env' is not recognized as an internal or external command,
+operable program or batch file.
+
+C:\xampp\htdocs\Locker\SmartHelmetLocker-1zip>npm run de
+v
+
+> rest-express@1.0.0 dev
+> cross-env NODE_ENV=development tsx server/index.ts    
+
+'cross-env' is not recognized as an internal or external command,
+operable program or batch file.
+
+C:\xampp\htdocs\Locker\SmartHelmetLocker-1zip>npm instal
+l
+
+up to date, audited 476 packages in 2s
+
+63 packages are looking for funding
+  run `npm fund` for details
+
+9 vulnerabilities (3 low, 5 moderate, 1 high)
+
+To address issues that do not require attention, run:   
+  npm audit fix
+
+To address all issues (including breaking changes), run:
+  npm audit fix --force
+
+Run `npm audit` for details.
+
+C:\xampp\htdocs\Locker\SmartHelmetLocker-1zip>npm run de
+v
+
+> rest-express@1.0.0 dev
+> cross-env NODE_ENV=development tsx server/index.ts    
+
+'cross-env' is not recognized as an internal or external command,
+operable program or batch file.
+
+C:\xampp\htdocs\Locker\SmartHelmetLocker-1zip>

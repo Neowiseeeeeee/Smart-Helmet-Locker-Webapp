@@ -1,12 +1,7 @@
 node_modules
-.env
-.env.local
-.env.*.local
-.env.*.backup
-client/node_modules
-server/node_modules
-.firebase
-functions/lib
 dist
-firebase-debug.log
-reference
+.DS_Store
+server/public
+vite.config.ts.*
+*.tar.gz
+*.env
